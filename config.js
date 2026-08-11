@@ -1,6 +1,7 @@
 // QUỐC DANH LAND - SUPABASE CONFIG
-// Chỉ điền 2 giá trị PUBLIC bên dưới.
-// KHÔNG BAO GIỜ dùng service_role/secret key trong website.
-window.SUPABASE_URL = "URL_CUA_PROJECT";
-window.SUPABASE_KEY = "PUBLISHABLE_KEY_HOAC_ANON_KEY";
+// Dùng cho GitHub Pages
+// KHÔNG sử dụng service_role / secret key ở đây.
+
+window.SUPABASE_URL = "https://jrtgvbjjjluruqjpcdvc.supabase.co/rest/v1/";
+window.SUPABASE_KEY = "sb_publishable_fYDN6349FhbeN8YNo20mTg_mdZtpk_B";
 window.STORAGE_BUCKET = "property-images";
