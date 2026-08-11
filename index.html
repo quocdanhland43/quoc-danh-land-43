@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUỐC DANH LAND | Bất động sản Đà Nẵng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#"><img src="images/avatar.jpg" alt="Quốc Danh Land"><span>QUỐC DANH <b>LAND</b></span></a><nav><a href="#tin-noi-bat">Mua bán</a><a href="#danh-muc">Dự án</a><a href="#lien-he">Liên hệ</a></nav><button class="post" onclick="openAdmin()">🔐 ĐĂNG NHẬP QUẢN TRỊ</button></div></header>
+<section class="hero"><div class="wrap"><div class="hero-text"><small>QUỐC DANH LAND • ĐÀ NẴNG</small><h1>Tìm đúng nhà.<br><strong>Chọn đúng nơi.</strong></h1><p>Nhà phố • Đất nền • Căn hộ • Villa • Ký gửi</p></div><div class="search"><input id="q" placeholder="Tìm Tôn Đản, Hải Châu, Sơn Trà..."><select id="price"><option value="">Tất cả mức giá</option><option value="under6">Dưới 6 tỷ</option><option value="6plus">Từ 6 tỷ</option></select><button onclick="filterHomes()">🔎 Tìm kiếm</button></div></div></section>
+<section class="wrap section" id="tin-noi-bat"><div class="heading"><div><small>TIN NỔI BẬT</small><h2>Bất động sản đang bán</h2></div><button onclick="render(homes)">Xem tất cả →</button></div><div id="homes" class="grid"></div></section>
+<section class="gray section" id="danh-muc"><div class="wrap"><div class="heading"><div><small>KHÁM PHÁ</small><h2>Tìm theo nhu cầu</h2></div></div><div class="cats"><div>🏠<b>Nhà riêng</b><span>Nhà phố, nhà kiệt</span></div><div>🏢<b>Căn hộ</b><span>Căn hộ Đà Nẵng</span></div><div>📍<b>Đất nền</b><span>An cư & đầu tư</span></div><div>🏡<b>Biệt thự</b><span>Villa, nhà vườn</span></div></div></div></section>
+<section class="wrap section" id="lien-he"><div class="contact"><div><small>QUỐC DANH LAND</small><h2>Bạn có nhà cần bán?</h2><p>Liên hệ để được hỗ trợ đăng tin và tìm khách phù hợp.</p></div><a href="tel:0367420078">📞 0367 420 078</a></div></section>
+<footer><div class="wrap"><b>QUỐC DANH LAND</b> • Bất động sản Đà Nẵng</div></footer>
+<div id="modal" class="modal" onclick="if(event.target===this)closeDetail()"><div class="modal-box"><button class="x" onclick="closeDetail()">×</button><div id="detail"></div></div></div>
+<div id="adminModal" class="modal" onclick="if(event.target===this)closeAdmin()"><div class="modal-box admin"><button class="x" onclick="closeAdmin()">×</button><h2>⚙ Quản trị bất động sản</h2><div id="loginBox"><p>Nhập mã quản trị để chỉnh sửa danh sách.</p><input id="adminEmail" type="email" autocomplete="username" placeholder="Email quản trị">
+<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+<button class="admin-btn" onclick="loginAdmin()">Đăng nhập</button></div><div id="adminPanel" class="hidden"><div class="admin-actions">
+<button onclick="showAddForm()">＋ Thêm nhà</button>
+<button onclick="logoutAdmin()">Đăng xuất</button>
+</div><div id="adminList"></div><div id="addForm" class="hidden"></div></div></div></div>
+<div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()"><button class="lb-close" onclick="closeLightbox()">×</button><button class="lb-prev" onclick="event.stopPropagation();galleryPrev()">‹</button><img alt="Ảnh bất động sản"><button class="lb-next" onclick="event.stopPropagation();galleryNext()">›</button><span class="lb-count"></span></div>
+<script src="script.js"></script>
+</body></html>
